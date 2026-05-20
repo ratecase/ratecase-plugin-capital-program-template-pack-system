@@ -1,0 +1,26 @@
+[project]
+name = "ratecase-plugin-capital-program-template-pack-system"
+version = "0.1.0"
+description = "System Capital Program templates pack (Wildfire / AMI / Cyber / Pole / IT) for RateCase Pro"
+requires-python = ">=3.11"
+dependencies = [
+    "ratecase-plugin-core>=0.20.0",
+    "pydantic>=2.0.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0.0", "pytest-asyncio>=0.21.0"]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"ratecase_plugin_capital_program_template_pack_system" = ["templates/*.yaml"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"

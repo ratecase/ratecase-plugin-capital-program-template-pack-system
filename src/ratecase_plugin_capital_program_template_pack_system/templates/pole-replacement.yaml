@@ -1,0 +1,41 @@
+template_slug: pole-replacement
+display_name: Pole Replacement (Recurring)
+version: 1.0.0
+default_category_slug: distribution-reliability
+program:
+  program_type: recurring
+  default_period_years: 4
+  narrative: |
+    The Pole Replacement Program is an ongoing, condition-based capital
+    program that replaces distribution poles identified by the annual
+    pole-inspection cycle as failing strength, decay, or loading
+    criteria. Steady-state annual volume preserves system reliability,
+    addresses an aging-asset bow-wave dating to the 1960s build-out,
+    and maintains compliance with NESC and state PUC-required loading
+    margins. KPI defaults track per-pole installed cost, on-time
+    completion percentage, and SAIDI/SAIFI exposure reduction.
+default_capital_projects:
+  - name: Annual Pole Replacement Campaign
+    program_type: recurring
+    drivers: [safety, reliability]
+    customer_benefit: |
+      Replaces poles flagged through the cyclic ground-line inspection
+      program before failure, reducing unplanned outages, public-safety
+      incidents (pole fires, vehicle-strike collapses), and emergency
+      restoration cost.
+    alternatives:
+      - name: Replace only on failure (run-to-fail)
+        why_rejected: |
+          Run-to-fail accepts safety risk to crews and the public,
+          drives premium overtime for emergency restoration, and
+          historically results in 2.3x lifecycle cost vs. proactive
+          replacement.
+      - name: Extend inspection cycle to defer volume
+        why_rejected: |
+          Extending the cycle violates the NESC Section 26 loading
+          re-evaluation interval and was rejected by the commission in
+          the last general rate case decision.
+    typical_unit_cost_cents: 4200000
+    typical_annual_volume: 3200
+rfi_pack_slug: pole-replacement-rfis-v1
+testimony_pack_slug: pole-replacement-testimony-v1

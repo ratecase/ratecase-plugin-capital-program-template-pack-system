@@ -1,0 +1,94 @@
+template_slug: wildfire-mitigation
+display_name: Wildfire Mitigation Program
+version: 1.0.0
+default_category_slug: wildfire-mitigation
+program:
+  program_type: mixed
+  default_period_years: 4
+  narrative: |
+    The Wildfire Mitigation Program addresses elevated wildfire risk
+    arising from increased fuel load, climate-driven drought patterns,
+    and aging distribution infrastructure in high fire-threat districts.
+    The program combines targeted asset hardening, vegetation management,
+    and grid-resilience investments to reduce ignition risk during
+    red-flag and dry-windy events, while preserving service reliability
+    for customers in affected service territories.
+default_capital_projects:
+  - name: Pole Replacement (Wildfire Hardening)
+    program_type: recurring
+    drivers: [safety, reliability]
+    customer_benefit: |
+      Reduces ignition risk during red-flag conditions by replacing
+      end-of-life wood poles with fire-resistant composite or steel
+      poles in high fire-threat districts. Improves resilience of the
+      backbone distribution network.
+    alternatives:
+      - name: Reactive replacement only
+        why_rejected: |
+          Higher long-term cost and persistent ignition risk; does not
+          address risk before an incident occurs.
+      - name: Full undergrounding of affected feeders
+        cost_multiplier: 5.5
+        why_rejected: |
+          Capital intensity exceeds the recovery window for this rate
+          period; reserved for targeted high-consequence segments only.
+    typical_unit_cost_cents: 4500000
+    typical_annual_volume: 1500
+  - name: Substation Hardening
+    program_type: one_time
+    drivers: [safety, reliability]
+    customer_benefit: |
+      Improves wildfire resilience at critical nodes by installing
+      defensible-space clearing, ember-resistant control buildings,
+      and remote isolation switching at high-risk substations.
+    alternatives:
+      - name: Defer to next rate case
+        why_rejected: |
+          Risk exposure during the deferral window exceeds the cost of
+          accelerated hardening; defensible-space requirements are
+          time-sensitive to seasonal fire weather.
+    typical_cost_range_cents: [40000000, 80000000]
+  - name: Covered Conductor Deployment
+    program_type: recurring
+    drivers: [safety, reliability]
+    customer_benefit: |
+      Reduces faults from vegetation contact and wind-borne debris by
+      replacing bare conductor with covered (insulated) conductor on
+      high-risk circuits.
+    alternatives:
+      - name: Enhanced vegetation management only
+        why_rejected: |
+          Vegetation management alone does not address wind-borne
+          debris, conductor slap, or animal contact ignitions.
+    typical_unit_cost_cents: 35000000
+    typical_annual_volume: 20
+  - name: Sectionalizing & Remote-Trip Devices
+    program_type: recurring
+    drivers: [reliability, safety]
+    customer_benefit: |
+      Limits the geographic and customer-count footprint of de-energization
+      events (PSPS) by adding fault-isolating switches and remote-trip
+      reclosers on high-risk feeders.
+    alternatives:
+      - name: Manual switching only
+        why_rejected: |
+          Manual switching response times during fire weather are
+          inadequate to prevent ignition and unsafe for crews.
+    typical_unit_cost_cents: 12000000
+    typical_annual_volume: 80
+  - name: Vegetation Management LiDAR Survey
+    program_type: one_time
+    drivers: [safety, environmental]
+    customer_benefit: |
+      Produces a precise, ground-truthed map of vegetation strike risk
+      along distribution corridors so crews focus trimming where it
+      reduces ignition probability most.
+    alternatives:
+      - name: Ground patrol only
+        why_rejected: |
+          Ground patrols miss canopy-strike geometry only visible from
+          above and produce non-quantitative reports that auditors and
+          regulators discount.
+    typical_cost_range_cents: [3000000, 8000000]
+rfi_pack_slug: wildfire-mitigation-rfis-v1
+testimony_pack_slug: wildfire-mitigation-testimony-v1

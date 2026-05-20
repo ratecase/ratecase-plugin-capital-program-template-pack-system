@@ -1,0 +1,85 @@
+template_slug: it-modernization
+display_name: IT Systems Modernization
+version: 1.0.0
+default_category_slug: it-modernization
+program:
+  program_type: mixed
+  default_period_years: 5
+  narrative: |
+    The IT Systems Modernization Program retires end-of-support
+    business systems (CIS, GIS, OMS, ERP) and migrates workloads to
+    supported, cloud-native platforms. The program addresses a
+    cumulative technical-debt backlog flagged by both internal audit
+    and the commission's IT audit consultant, and lays the data-
+    integration foundation downstream programs (AMI, DER, customer
+    self-service) depend on for benefit realization.
+default_capital_projects:
+  - name: Customer Information System (CIS) Replacement
+    program_type: one_time
+    drivers: [modernization, customer_experience]
+    customer_benefit: |
+      Replaces a 25-year-old CIS that constrains rate-design options,
+      lacks self-service APIs, and accumulates ~$2M/yr in vendor
+      extended-support and custom-integration spend that produces no
+      customer-facing improvement.
+    alternatives:
+      - name: Continue extended support contracts
+        why_rejected: |
+          Vendor has announced final end-of-support; further extensions
+          unavailable. Holding cost grows non-linearly as integration
+          partners retire compatible adapters.
+      - name: In-place modular refactor
+        cost_multiplier: 1.3
+        why_rejected: |
+          Refactor cost is higher than replacement and still leaves
+          the underlying COBOL data layer; was rejected by the steering
+          committee after a 2024 vendor-led discovery engagement.
+    typical_cost_range_cents: [1800000000, 2500000000]
+  - name: Geographic Information System (GIS) Upgrade
+    program_type: one_time
+    drivers: [modernization, reliability]
+    customer_benefit: |
+      Provides the spatial system-of-record downstream operational
+      systems (OMS, DMS, ADMS) integrate with; current version lags
+      two major releases and lacks the network model fidelity ADMS
+      vendors require for go-live.
+    alternatives:
+      - name: Defer to align with ADMS go-live
+        why_rejected: |
+          Deferral pushes ADMS go-live by 18 months and forfeits the
+          reliability improvements the program is required to deliver
+          under the prior commission decision.
+    typical_cost_range_cents: [350000000, 600000000]
+  - name: Outage Management System (OMS) Refresh
+    program_type: one_time
+    drivers: [reliability, customer_experience]
+    customer_benefit: |
+      Replaces a legacy OMS lacking last-gasp integration with AMI,
+      mobile crew dispatch, and customer-facing ETR (estimated time
+      of restoration) publication — all of which are commission-
+      directed customer service improvements.
+    alternatives:
+      - name: Add custom adapters to legacy OMS
+        why_rejected: |
+          Custom adapters preserve a known-defective core and forfeit
+          vendor support for ETR algorithms that have become a
+          regulatory expectation post-storm-event reviews.
+    typical_cost_range_cents: [220000000, 380000000]
+  - name: Enterprise Data Platform & Integration Bus
+    program_type: one_time
+    drivers: [modernization]
+    customer_benefit: |
+      Stands up the data lake and integration layer downstream
+      programs (AMI, DER, customer self-service) rely on for benefit
+      realization. Replaces point-to-point integrations with a
+      governed, auditable data fabric.
+    alternatives:
+      - name: Continue point-to-point integrations
+        why_rejected: |
+          Point-to-point integration cost grows N-squared with system
+          count; current portfolio has reached the inflection where
+          new integrations cost more to operate than the source
+          systems they connect.
+    typical_cost_range_cents: [180000000, 320000000]
+rfi_pack_slug: it-modernization-rfis-v1
+testimony_pack_slug: it-modernization-testimony-v1

@@ -1,0 +1,24 @@
+# Plugin manifest for the RateCase admin catalog (p075-00 format).
+#
+# Loaded by admin's catalog registration migration (see
+# admin/backend/alembic/versions/XXX_capital_program_templates_catalog.py)
+# and by tenant's runtime installer (libs/ratecase-plugin-core
+# runtime_installer.py) which auto-discovers any installed
+# ratecase-plugin-* package on lifespan startup.
+name: capital-program-template-pack-system
+version: 0.1.0
+display_name: Capital Program Template Pack (System)
+description: |
+  Five ready-to-install Capital Program scaffolds the Add-Program flow
+  offers out of the box (Wildfire Mitigation, AMI Smart Meter,
+  Cybersecurity Endpoint, Pole Replacement, IT Modernization). PM-
+  authorable: new templates ship as new YAML files in the lib, no
+  tenant code deploy needed.
+plugin_type: capital_program_template
+capabilities:
+  - backend_services
+default_for_tiers: starter
+addon_purchasable_for_tiers: []
+minimum_package_version: "1.0.0"
+required_services: []
+entry_point: ratecase_plugin_capital_program_template_pack_system.plugin:CapitalProgramTemplatePackPlugin

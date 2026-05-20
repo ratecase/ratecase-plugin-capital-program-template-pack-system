@@ -1,0 +1,52 @@
+template_slug: cyber-endpoint
+display_name: Cybersecurity Endpoint Hardening
+version: 1.0.0
+default_category_slug: cybersecurity
+program:
+  program_type: mixed
+  default_period_years: 3
+  narrative: |
+    The Cybersecurity Endpoint Hardening Program addresses elevated
+    threat exposure to operational technology (OT) and corporate
+    workstations highlighted by recent NERC-CIP and TSA pipeline
+    cyber directives. The program replaces end-of-support endpoint
+    operating systems, deploys EDR (endpoint detection and response)
+    on engineering workstations and substation HMIs, and modernizes
+    privileged-access management consistent with the NIST Cybersecurity
+    Framework v2.0 and IR-2024-cyber-OT regulatory expectations.
+default_capital_projects:
+  - name: EDR Deployment (OT + Corporate)
+    program_type: one_time
+    drivers: [cybersecurity, compliance]
+    customer_benefit: |
+      Provides continuous detection and response capability on
+      workstations and OT HMIs that historically relied on
+      perimeter-only controls. Reduces dwell time of intrusions and
+      enables rapid containment before lateral movement to control
+      systems impacting customer service.
+    alternatives:
+      - name: Signature-based antivirus refresh
+        cost_multiplier: 0.4
+        why_rejected: |
+          Signature-only tooling fails against fileless and supply-chain
+          intrusions documented in recent IT-OT compromises and does
+          not meet evolving NERC-CIP detection expectations.
+    typical_unit_cost_cents: 25000
+    typical_annual_volume: 12000
+  - name: Privileged Access Management Modernization
+    program_type: one_time
+    drivers: [cybersecurity, compliance]
+    customer_benefit: |
+      Eliminates standing admin credentials and shared service accounts
+      across IT and OT estates, replacing them with just-in-time
+      elevation, session recording, and credential vaulting required
+      under NERC-CIP-005-7 and CIP-007-7 enhancements.
+    alternatives:
+      - name: Extend existing tooling with custom scripts
+        why_rejected: |
+          In-house glue does not produce the auditable session-recording
+          and credential-rotation evidence audit teams have flagged in
+          two consecutive compliance cycles.
+    typical_cost_range_cents: [120000000, 220000000]
+rfi_pack_slug: cyber-endpoint-rfis-v1
+testimony_pack_slug: cyber-endpoint-testimony-v1

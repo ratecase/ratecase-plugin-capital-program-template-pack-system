@@ -1,0 +1,72 @@
+template_slug: ami-smart-meter
+display_name: AMI Smart Meter Deployment
+version: 1.0.0
+default_category_slug: grid-modernization
+program:
+  program_type: one_time
+  default_period_years: 3
+  narrative: |
+    The AMI Smart Meter Deployment Program replaces electromechanical
+    and first-generation AMR meters with advanced metering infrastructure
+    capable of interval data collection, two-way communication, remote
+    connect/disconnect, and outage detection. The investment unlocks
+    rate-design flexibility, accelerates outage restoration, and
+    enables customer-facing usage transparency required by recent
+    commission decisions on rate-design modernization.
+default_capital_projects:
+  - name: Electric Meter Replacement
+    program_type: one_time
+    drivers: [modernization, customer_experience]
+    customer_benefit: |
+      Eliminates manual meter reads, enables hourly interval data for
+      time-varying rates, and surfaces outages within minutes via
+      last-gasp signals — improving restoration crew dispatch accuracy.
+    alternatives:
+      - name: Continue manual reads with legacy meters
+        why_rejected: |
+          Manual-read OpEx grows with service-territory expansion and
+          forecloses time-of-use rate options the commission has
+          directed utilities to make available to all residential
+          customers.
+      - name: AMR-only (one-way) drive-by meters
+        cost_multiplier: 0.55
+        why_rejected: |
+          One-way AMR cannot deliver outage detection, remote
+          connect/disconnect, or two-way communication needed for DER
+          integration. A second forklift upgrade within 10 years is
+          unavoidable.
+    typical_unit_cost_cents: 18000
+    typical_annual_volume: 350000
+  - name: Head-End System & MDM Build-Out
+    program_type: one_time
+    drivers: [modernization]
+    customer_benefit: |
+      Provides the back-office platform that collects, validates,
+      stores, and bills from AMI interval data. Without it the meter
+      hardware investment cannot deliver any of its rate-design or
+      outage-management benefits.
+    alternatives:
+      - name: Use vendor cloud only (no MDM)
+        why_rejected: |
+          Vendor lock-in and inability to perform multi-vendor
+          settlement quality VEE (validation / estimation / editing)
+          across the meter fleet.
+    typical_cost_range_cents: [800000000, 1500000000]
+  - name: Field-Area Network (FAN) Build
+    program_type: one_time
+    drivers: [modernization, reliability]
+    customer_benefit: |
+      Constructs the RF-mesh or cellular backhaul that delivers meter
+      reads and field-device telemetry to the head-end. Reuses spare
+      capacity for distribution-automation devices and demand-response
+      signaling — amortizing the network across multiple programs.
+    alternatives:
+      - name: Public LTE for every meter
+        cost_multiplier: 2.1
+        why_rejected: |
+          Recurring carrier OpEx and lack of priority access during
+          mass-restoration events drive a worse 15-year NPV than the
+          owned RF-mesh build.
+    typical_cost_range_cents: [400000000, 700000000]
+rfi_pack_slug: ami-smart-meter-rfis-v1
+testimony_pack_slug: ami-smart-meter-testimony-v1
